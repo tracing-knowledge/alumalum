@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="안양 동안구 학원 소개 알음알음 (베타 데모)">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="알음알음">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>알음알음</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- 앱이 준비될 때까지 보이는 시작 화면. 첫 화면이 그려지면 옅어지며 사라진다. -->
+  <style>
+    html, body { height: 100%; margin: 0; background: #ffffff; }
+    #splash {
+      position: fixed; inset: 0; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: #ffffff; transition: opacity .25s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    }
+    #splash .mark {
+      width: 64px; height: 64px; border-radius: 20px; background: #2272EB; color: #ffffff;
+      display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800;
+    }
+    #splash .name { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: #191F28; }
+    #splash .dots { display: flex; gap: 6px; margin-top: 4px; }
+    #splash .dots i { width: 7px; height: 7px; border-radius: 50%; background: #2272EB; opacity: .25; animation: splash-dot 1s infinite ease-in-out; }
+    #splash .dots i:nth-child(2) { animation-delay: .15s; }
+    #splash .dots i:nth-child(3) { animation-delay: .3s; }
+    @keyframes splash-dot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-label="알음알음 불러오는 중">
+    <div class="mark">알</div>
+    <div class="name">알음알음</div>
+    <div class="dots"><i></i><i></i><i></i></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.style.opacity = '0';
+      setTimeout(function () { splash.remove(); }, 300);
+    });
+  </script>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

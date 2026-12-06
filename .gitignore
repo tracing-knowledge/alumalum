@@ -1,0 +1,18 @@
+# Flutter and Dart build output
+/.dart_tool/
+/build/
+/.flutter-plugins-dependencies
+/.flutter-plugins
+
+# Local development tools
+node_modules/
+.DS_Store
+.firebase/
+firebase-debug*.log
+firestore-debug.log
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*-firebase-adminsdk-*.json
