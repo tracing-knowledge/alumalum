@@ -1,0 +1,2 @@
+# Flutter's build directory contains generated deployment and test files.
+/build/** linguist-generated
