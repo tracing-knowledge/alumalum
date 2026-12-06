@@ -15,7 +15,9 @@
 
 ## GitHub Pages 배포
 
-[공개 앱 열기](https://tracing-knowledge.github.io/alumalum/) · [웹 배포 저장소](https://github.com/tracing-knowledge/alumalum)
+[공개 앱 열기](https://tracing-knowledge.github.io/alumalum/) · [자동 배포 기록](https://github.com/tracing-knowledge/alumalum/actions/workflows/pages.yml)
+
+`main`에는 Flutter 원본, 테스트, 문서와 설정을 보관합니다. 여기에 변경 사항을 푸시하면 GitHub Actions가 테스트를 실행하고 `build/web/`을 Pages에 게시합니다. 운영용 App Check 사이트 키는 저장소의 Actions 변수 `RECAPTCHA_SITE_KEY`에서 읽습니다.
 
 `tracing-knowledge.github.io/alumalum/`용 웹 빌드는 아래 명령으로 만듭니다. `RECAPTCHA_SITE_KEY`에는 Firebase 프로젝트 `alumalum-ini`의 웹 앱에 등록한 reCAPTCHA Enterprise 공개 사이트 키를 설정합니다. 키의 허용 도메인은 `tracing-knowledge.github.io`입니다.
 
@@ -25,7 +27,7 @@ flutter build web --release --base-href /alumalum/ \
   --dart-define=RECAPTCHA_SITE_KEY="${RECAPTCHA_SITE_KEY:?운영용 사이트 키를 설정하세요}"
 ```
 
-브랜치에서 Pages를 게시할 때는 `build/web/`의 내용과 빈 `.nojekyll` 파일을 게시 브랜치 최상위에 둡니다. 공개 주소에서 로그인 후 **문장으로 찾기**를 실행해 결과 상단에 **AI가 문장에서 찾은 조건을 등록된 수업과 대조했어요.**가 표시되는지 확인합니다.
+공개 주소에서 로그인 후 **문장으로 찾기**를 실행해 결과 상단에 **AI가 문장에서 찾은 조건을 등록된 수업과 대조했어요.**가 표시되는지 확인합니다.
 
 ## 프로젝트 목적 및 저작권 안내 (Project Purpose & Copyright)
 
